@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mind Master</title>
+    <link rel="icon" href="logo.jpg"/>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body id="detect1">
+    <div class="header">
+        <nav>
+            <ul>
+                <li><img src="logo.jpg" alt="icon"></li>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="detect1.html">Detect Issues 1</a></li>
+                <li><a href="detect2.html">Detect Issues 2</a></li>
+                <li><a href="help.html">Get Help</a></li>
+                <li><a href="improve.html">Improve Well-Being</a></li>
+                <li><a href="form.html">Enquiry Form</a></li>
+            </ul>
+        </nav>
+        <h1 class="title">➤ Ready to talk? Fill in the form below and let’s support you.</h1>
+    </div><br>
+
+    <center>
+        <form id="enquiryForm" onsubmit="return x()">
+            <b>Name:</b><input type="text" id="i1"><br><br>
+            <b>Age:</b><input type="text" id="i5"><br><br>
+
+            <b>Gender:</b>
+            <input type="radio" name="gender" id="male" value="Male"> Male
+            <input type="radio" name="gender" id="female" value="Female"> Female
+            <input type="radio" name="gender" id="other" value="Other"> Other
+            <br><br>
+
+            <b>Mobile:</b><input type="text" id="i2"><br><br>
+            <b>Email:</b><input type="text" id="i3"><br><br>
+            <b>Password:</b><input type="password" id="i4"><br><br>
+
+            <b>Based on your experience, do you face any of these mental health issues?</b><br>
+            <input type="checkbox" id="issue1" value="Anxiety"> Anxiety<br>
+            <input type="checkbox" id="issue2" value="Depression"> Depression<br>
+            <input type="checkbox" id="issue3" value="Stress"> Stress<br>
+            <input type="checkbox" id="issue4" value="Sleep Problems"> Sleep Problems<br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </center>
+
+    <script>
+        window.onload = function() {
+          if(localStorage.getItem("name")) {
+              document.getElementById("i1").value = localStorage.getItem("name");
+          }
+          if(localStorage.getItem("age")) {
+              document.getElementById("i5").value = localStorage.getItem("age");
+          }
+          if(localStorage.getItem("gender")) {
+              var gender = localStorage.getItem("gender");
+              document.getElementById(gender.toLowerCase()).checked = true;
+          }
+          if(localStorage.getItem("mobile")) {
+              document.getElementById("i2").value = localStorage.getItem("mobile");
+          }
+          if(localStorage.getItem("email")) {
+              document.getElementById("i3").value = localStorage.getItem("email");
+          }
+          if(localStorage.getItem("password")) {
+              document.getElementById("i4").value = localStorage.getItem("password");
+          }
+          if(localStorage.getItem("issues")) {
+              let issues = JSON.parse(localStorage.getItem("issues"));
+              issues.forEach(issue => {
+                  if(issue === "Anxiety") document.getElementById("issue1").checked = true;
+                  if(issue === "Depression") document.getElementById("issue2").checked = true;
+                  if(issue === "Stress") document.getElementById("issue3").checked = true;
+                  if(issue === "Sleep Problems") document.getElementById("issue4").checked = true;
+              });
+          }
+      }
+      
+
+      function x() {
+        var n1 = document.getElementById("i1").value.trim();
+        var n5 = document.getElementById("i5").value.trim();
+        var n2 = document.getElementById("i2").value.trim();
+        var n3 = document.getElementById("i3").value.trim();
+        var n4 = document.getElementById("i4").value.trim();
+
+        var alpha = /^[A-Za-z]+$/;
+        var number = /^[0-9]{8,}$/;
+        var email = /^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$/;
+        var pass = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%&*]).+$/;
+
+       
+        if(n1 == "") {
+            alert("Enter the name");
+            return false;
+        } else if (!alpha.test(n1)) {
+            alert("Use only alphabets in the name");
+            return false;
+        }
+
+      
+        if(n5 == "") {
+            alert("Enter the age");
+            return false;
+        } else if (isNaN(n5) || n5 < 1 || n5 > 120) {
+            alert("Enter a valid age between 1 and 120");
+            return false;
+        }
+
+      
+        let gender = "";
+        if(document.getElementById("male").checked) {
+            gender = "Male";
+        } else if(document.getElementById("female").checked) {
+            gender = "Female";
+        } else if(document.getElementById("other").checked) {
+            gender = "Other";
+        } else {
+            alert("Select your gender");
+            return false;
+        }
+
+      
+        if(n2 == "") {
+            alert("Enter the mobile number");
+            return false;
+        } else if (!number.test(n2)) {
+            alert("Enter at least 8 digit number");
+            return false;
+        }
+
+        
+        if(n3 == "") {
+            alert("Enter the email");
+            return false;
+        } else if (!email.test(n3)) {
+            alert("Enter a valid email address");
+            return false;
+        }
+
+      
+        if(n4 == "") {
+            alert("Enter the password");
+            return false;
+        } else if (!pass.test(n4)) {
+            alert("Create a strong password with uppercase, lowercase, number and special character");
+            return false;
+        }
+
+       
+        let issues = [];
+        if(document.getElementById("issue1").checked) issues.push("Anxiety");
+        if(document.getElementById("issue2").checked) issues.push("Depression");
+        if(document.getElementById("issue3").checked) issues.push("Stress");
+        if(document.getElementById("issue4").checked) issues.push("Sleep Problems");
+
+        
+        localStorage.setItem("name", n1);
+        localStorage.setItem("age", n5);
+        localStorage.setItem("gender", gender);
+        localStorage.setItem("mobile", n2);
+        localStorage.setItem("email", n3);
+        localStorage.setItem("password", n4);
+        localStorage.setItem("issues", JSON.stringify(issues));
+
+        window.onload = function() {
+          if(localStorage.getItem("name")) {
+              document.getElementById("i1").value = localStorage.getItem("name");
+          }
+          if(localStorage.getItem("age")) {
+              document.getElementById("i5").value = localStorage.getItem("age");
+          }
+          if(localStorage.getItem("gender")) {
+              var gender = localStorage.getItem("gender");
+              document.getElementById(gender.toLowerCase()).checked = true;
+          }
+          if(localStorage.getItem("mobile")) {
+              document.getElementById("i2").value = localStorage.getItem("mobile");
+          }
+          if(localStorage.getItem("email")) {
+              document.getElementById("i3").value = localStorage.getItem("email");
+          }
+          if(localStorage.getItem("password")) {
+              document.getElementById("i4").value = localStorage.getItem("password");
+          }
+          if(localStorage.getItem("issues")) {
+              let issues = JSON.parse(localStorage.getItem("issues"));
+              issues.forEach(issue => {
+                  if(issue === "Anxiety") document.getElementById("issue1").checked = true;
+                  if(issue === "Depression") document.getElementById("issue2").checked = true;
+                  if(issue === "Stress") document.getElementById("issue3").checked = true;
+                  if(issue === "Sleep Problems") document.getElementById("issue4").checked = true;
+              });
+          }
+      }
+
+        alert("Form Submitted Successfully!");
+        window.location.href = "success.html";
+        return false;
+      }
+    </script>
+    <br><hr><br>
+    <center>
+        <h2>We’re Here for You – Reach Out, Share, and Connect</h2>
+        <p>Sometimes, it’s hard to know where to start. Whether you have questions, need advice, or just want someone to listen, this form is a safe space for you to reach out.</p>
+        <p>No judgment, no pressure — just support and understanding.</p>
+    </center>
+    <br><hr>
+    <footer>
+      <div class="footer-content">
+        <p>© 2025 Mind Matters. All Rights Reserved.</p>
+        <p>Your mental health matters. Reach out, support each other, and stay connected.</p>
+      </div>
+    </footer>
+</body>
+</html>
